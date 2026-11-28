@@ -1,16 +1,31 @@
 {
-  "name": "@nagiyu/package-name",
-  "version": "0.0.0",
-  "description": "",
+  "name": "@nagiyu/tsconfig",
+  "version": "0.1.0",
+  "description": "nagiyu で共通に使う tsconfig (base と web)",
   "license": "MIT OR Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nagiyu/repository-name.git"
+    "url": "git+https://github.com/nagiyu/nagiyu-tsconfig.git"
   },
   "files": [
+    "base.json",
+    "web.json",
     "MIT_LICENSE",
     "Apache_LICENSE"
   ],
+  "exports": {
+    "./base.json": "./base.json",
+    "./web.json": "./web.json"
+  },
+  "scripts": {
+    "check:package": "bash scripts/check-package.sh"
+  },
+  "peerDependencies": {
+    "typescript": ">=6"
+  },
+  "devDependencies": {
+    "typescript": "^6"
+  },
   "engines": {
     "node": ">=26"
   }
