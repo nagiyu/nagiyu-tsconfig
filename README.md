@@ -1,8 +1,27 @@
-<!-- nagiyu-package-template から作った、npm パッケージのリポジトリの README の雛形。リポジトリ名と説明を書き換えて使う -->
+# nagiyu-tsconfig
 
-# リポジトリ名
+nagiyu で共通に使う tsconfig を、`@nagiyu/tsconfig` として配る。
 
-<!-- このパッケージが何かを書く。npmjs.com のパッケージのページにもこの README が出る -->
+| ファイル | 使いどころ |
+|---|---|
+| `base.json` | すべての TypeScript のプロジェクトの土台 |
+| `web.json` | Next.js のアプリ。`base.json` を extends し、`include` と `exclude` も持つ |
+
+## 使い方
+
+```sh
+npm install --save-dev @nagiyu/tsconfig typescript
+```
+
+```json
+{
+  "extends": "@nagiyu/tsconfig/web.json"
+}
+```
+
+- TypeScript は 6 以上が要る (`ignoreDeprecations: "6.0"` を持つため)
+- `web.json` の `include` と `exclude` は `${configDir}` を起点にしているので、extends した tsconfig のあるディレクトリから数える
+- `base.json` は `include` を持たないので、使う側で書く
 
 運用ルール・skill・agent・docs の正本は [nagiyu-platform](https://github.com/nagiyu/nagiyu-platform) にある。
 
