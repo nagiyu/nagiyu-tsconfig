@@ -58,7 +58,7 @@ sources_hash: PLACEHOLDER
 - `@nagiyu/tsconfig/base.json` と `@nagiyu/tsconfig/web.json` のパスは変えない
 - `web.json` は `base.json` の上に足す形を保つ。`base.json` の設定は `web.json` にも効く
 - `web.json` の `include` と `exclude` は、node_modules の中のこのパッケージの場所ではなく、使う側のディレクトリを起点にする
-- 型検査を厳しくする変更、出力を変える変更、`include` と `exclude` の変更は、版の上げ方で知らせる。1.0 より前は minor、1.0 からは major を上げる。それ以外の変更は patch にする
+- 0.x の間は、使う側でいま通っている型検査が落ちうる変更 (設定を足す・強める。型検査を厳しくする、`include` に足すなど) は minor を上げる。落ちる箇所が増えない変更 (設定を外す・弱める、文書だけの変更) は patch を上げる。使う側は、自分で版を上げるまで変更の影響を受けない
 - TypeScript 6 以上で動く (`peerDependencies` に書いている)
 
 ## 理由
