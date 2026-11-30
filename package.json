@@ -1,7 +1,7 @@
 {
   "name": "@nagiyu/tsconfig",
   "version": "0.1.1",
-  "description": "nagiyu で共通に使う tsconfig (base と web) [検査の確認用]",
+  "description": "nagiyu で共通に使う tsconfig (base と web)",
   "license": "MIT OR Apache-2.0",
   "repository": {
     "type": "git",
