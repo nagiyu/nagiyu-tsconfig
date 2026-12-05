@@ -12,10 +12,29 @@ permissions:
 jobs:
   check-package:
     runs-on: ubuntu-latest
+    # 使う側の typescript は peerDependencies の範囲のどれでもありうるので、範囲の下限と、範囲内の最新の両方で確かめる
+    strategy:
+      fail-fast: false
+      matrix:
+        typescript: [lowest, latest]
+    name: check-package (typescript ${{ matrix.typescript }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
       - run: npm ci
+      - name: typescript を peerDependencies の範囲の ${{ matrix.typescript }} に入れ替える
+        env:
+          WHICH: ${{ matrix.typescript }}
+        run: |
+          range=$(node -p "require('./package.json').peerDependencies.typescript")
+          # 範囲に当たる版を古い順に並べ、端の 1 つを取る。当たる版が 1 つだけだと、配列でなく文字列で返る
+          version=$(npm view "typescript@$range" version --json | node -e '
+            const v = [].concat(JSON.parse(require("fs").readFileSync(0, "utf8")));
+            console.log(process.env.WHICH === "lowest" ? v[0] : v[v.length - 1]);
+          ')
+          echo "peerDependencies の typescript: $range -> $version"
+          npm install --no-save "typescript@$version"
+          npx tsc -v
       - run: npm run check:package
