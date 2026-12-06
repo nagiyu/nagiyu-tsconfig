@@ -21,10 +21,10 @@
     "check:package": "bash scripts/check-package.sh"
   },
   "peerDependencies": {
-    "typescript": ">=6"
+    "typescript": "~6.0.3"
   },
   "devDependencies": {
-    "typescript": "^6"
+    "@nagiyu/toolchain": "^0.1.0"
   },
   "engines": {
     "node": ">=26"
