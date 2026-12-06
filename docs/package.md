@@ -3,7 +3,7 @@ sources:
   - package.json
   - base.json
   - web.json
-sources_hash: 21642f802f756d0b8de7d3540ff88e25b8c5b7eb17f1c6c1329a76746b8bd740
+sources_hash: 8a73e8e95541f7a83794da5936b5dc8630024b32f0cc47b529cb1d01e87de99f
 ---
 
 # 配るものと、その約束
@@ -40,12 +40,12 @@ sources_hash: 21642f802f756d0b8de7d3540ff88e25b8c5b7eb17f1c6c1329a76746b8bd740
 - `web.json` は `base.json` の上に足す形を保つ。`base.json` の設定は `web.json` にも効く
 - `web.json` の `include` と `exclude` は、node_modules の中のこのパッケージの場所ではなく、使う側のディレクトリを起点にする
 - 使う側でいま通っている型検査が落ちうる変更 (設定を足す・強める。型検査を厳しくする、`include` に足すなど) は、0.x の間は minor、1.0 からは major を上げる。落ちる箇所が増えない変更 (設定を外す・弱める、文書だけの変更) は patch を上げる。使う側は、自分で版を上げるまで変更の影響を受けない
-- TypeScript 6 以上で動く (`peerDependencies` に書いている)
+- TypeScript `~6.0.3` で動く (`peerDependencies` に書いている)
 
 ## 理由
 
 - **ファイルを 2 つに分ける**: 土台の設定はどのプロジェクトにも要り、Next.js 向けの設定はアプリだけに要るためである。Node のライブラリやバッチは `base.json` に `lib` や `types` を足して使う
 - **`exports` を `.json` 付きの 2 つだけにする**: 配るパスを決めておけば、パッケージの中のほかのファイルを当てにされない。拡張子を省いた別名を足すと、同じものを指すパスが 2 つになる
 - **`web.json` が `include` と `exclude` を持つ**: Next.js のアプリはどれも同じ並びのファイルを型検査するので、使う側ごとに書かなくて済むようにする。`${configDir}` を使うのは、extends した先の tsconfig から見たパスにするためである。パスをそのまま書くと、このパッケージの置き場所 (node_modules の中) から数えられてしまう
-- **TypeScript 6 以上にする**: `ignoreDeprecations: "6.0"` は、TypeScript 5 以前では受け付けられない値である。`${configDir}` も TypeScript 5.5 から使える書き方である
+- **TypeScript を `~6.0.3` にする**: `ignoreDeprecations: "6.0"` は、TypeScript 5 以前では受け付けられない値である。`${configDir}` も TypeScript 5.5 から使える書き方である。範囲は、nagiyu の全体が立つ道具の版を決める `@nagiyu/toolchain` の範囲の中に収めている
 - **`ignoreDeprecations` を持つ**: 外すと、非推奨のオプションを書いている使う側の型検査が止まる

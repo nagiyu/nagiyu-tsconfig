@@ -19,7 +19,7 @@ npm install --save-dev @nagiyu/tsconfig typescript
 }
 ```
 
-- TypeScript は 6 以上が要る (`ignoreDeprecations: "6.0"` を持つため)
+- TypeScript は `~6.0.3` が要る (`peerDependencies` の範囲。`@nagiyu/toolchain` の範囲に合わせている)
 - `web.json` の `include` と `exclude` は `${configDir}` を起点にしているので、extends した tsconfig のあるディレクトリから数える
 - `base.json` は `include` を持たないので、使う側で書く
 
@@ -31,6 +31,7 @@ npm install --save-dev @nagiyu/tsconfig typescript
 - リリースするときは、`develop` から `release/vX.Y.Z` を切って `package.json` の `version` を上げ (`npm version X.Y.Z --no-git-tag-version` で `package-lock.json` もそろう)、`master` へ PR を出す
 - `master` に入ると、その版が未公開なら npmjs.com へ publish される。公開済みなら何もしない
 - 依存には、ほかのパッケージの公開済みの版だけを使う
+- 開発の道具 (TypeScript など) は直接持たず、`@nagiyu/toolchain` を `devDependencies` に入れる。版の範囲は nagiyu-platform が決める
 - 考え方は nagiyu-platform の [ブランチの規約](https://github.com/nagiyu/nagiyu-platform/blob/develop/docs/platform/rules/branching.md) と同じ
 
 ## ライセンス
