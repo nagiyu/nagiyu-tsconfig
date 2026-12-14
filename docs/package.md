@@ -3,7 +3,7 @@ sources:
   - package.json
   - base.json
   - web.json
-sources_hash: c286cd1aa6cc111b3adb1c18ac576fe946f2fbab338e530fd946c0cb37ccdb27
+sources_hash: 76695a2a3961125f60244c9a85e82a2a1af8698360831121b6eb636f557887dd
 ---
 
 # 配るものと、その約束
